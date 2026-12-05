@@ -1,0 +1,12 @@
+import { ArrowRight, ArrowUpRight, Code2, ShoppingBag, RefreshCw, Workflow, PanelsTopLeft, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+export const services=[
+ {n:'01',title:'Sites vitrines',desc:'Une présence en ligne claire, singulière et pensée pour convertir.',icon:PanelsTopLeft,detail:'Des sites rapides, responsives et faciles à faire évoluer. De la landing page au site multipages, chaque écran sert votre message et vos objectifs.'},
+ {n:'02',title:'E-commerce',desc:'Des boutiques en ligne fluides, rassurantes et prêtes à évoluer.',icon:ShoppingBag,detail:'Catalogue, fiches produits, paiement et parcours de commande : une expérience cohérente sur mobile comme sur ordinateur.'},
+ {n:'03',title:'Refonte digitale',desc:'Moderniser l’expérience, clarifier le message et améliorer l’existant.',icon:RefreshCw,detail:'Audit de l’existant, direction UI, optimisation mobile, performances et restructuration des contenus.'},
+ {n:'04',title:'Automatisation',desc:'Moins de tâches répétitives. Plus de temps pour l’essentiel.',icon:Workflow,detail:'Automatisations Python, intégrations API, synchronisation d’outils et workflows adaptés à vos opérations.'},
+ {n:'05',title:'Développement sur mesure',desc:'Des outils numériques conçus autour de vos usages réels.',icon:Code2,detail:'Applications web, tableaux de bord, outils internes et interfaces métier. Les projets spécifiques sont étudiés sur devis.'},
+];
+export function SectionHeading({kicker,title,desc}:{kicker:string,title:string,desc?:string}){return <div className="section-heading"><span className="eyebrow">{kicker}</span><h2>{title}</h2>{desc&&<p className="muted">{desc}</p>}</div>}
+export function ServiceGrid(){return <div className="service-grid">{services.map(s=><Link className="service-card" to="/services" key={s.n}><div className="service-top"><span>{s.n}</span><s.icon size={22} strokeWidth={1.5}/></div><h3>{s.title}</h3><p>{s.desc}</p><span className="card-arrow"><ArrowUpRight size={18}/></span></Link>)}</div>}
+export function CTA(){return <section className="cta-band"><div><span className="eyebrow">UN PROJET EN TÊTE ?</span><h2>Faisons-en quelque chose<br/>de concret.</h2><p className="muted">Expliquez-nous votre besoin. Nous étudierons la meilleure façon d’avancer.</p></div><Link className="button button-light" to="/devis">Présenter mon projet <ArrowRight size={17}/></Link><Sparkles className="cta-spark" size={120}/></section>}

@@ -1,0 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CTA, SectionHeading, services } from '../components/Sections';
+export default function Services(){return <main className="page container"><div className="page-hero"><span className="eyebrow">NOS EXPERTISES / 01—05</span><h1>Les bons outils.<br/><span className="outline-text">Les bonnes idées.</span></h1><p>Du site web à l’outil métier, nous imaginons et développons des solutions numériques adaptées à votre réalité.</p></div><div className="service-list">{services.map(s=><article className="service-row" key={s.n}><div className="service-row-number">{s.n}</div><div><h2>{s.title}</h2><p>{s.detail}</p></div><Link to="/devis" className="round-link" aria-label={`Demander un devis pour ${s.title}`}><ArrowUpRight/></Link></article>)}</div><div className="container"><CTA/></div></main>}
